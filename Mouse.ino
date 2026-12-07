@@ -6,7 +6,7 @@
 
 void setup() {
   int range = 2, rate = 1600; // variables for sensor reading range and speed
-  bool accelerationsensoractive = false; // variable used to initialy wait for teh sensor to work, and after that reset the mouse if drift was detected
+  bool accelerationsensoractive = false; // variable used to initialy wait for the sensor to work, and after that reset the mouse if drift was detected
   Wire.begin();  // Initilize Wire communication
   BMI160.begin(BMI160GenClass::I2C_MODE, 0x68); //connect to the BMI 160 using Wire Libary
   BMI160.setAccelerometerRange(range);  //set measuring range to meke the sensor just sensetive enough
@@ -30,7 +30,7 @@ void loop() {
         accelerationsensoractive = true; //make the if statment false to prefent resetting of initial values
       } else {
         double ax, ay, az, speedX, speedY, ax_centerd, pspeedX, pspeedY, ay_centerd, ax_initial, ay_initial;
-        int conditionDuration = 5000; // Gewünschte Dauer in Millisekunden
+        int conditionDuration = 5000;
         long currentMillis, previousMillis, timeresetconditionwasmeet; //values to keep track of time
         BMI160.readAccelerometer(ax, ay, az);
         delay(10);
